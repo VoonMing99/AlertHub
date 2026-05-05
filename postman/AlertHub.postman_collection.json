@@ -1,0 +1,917 @@
+{
+	"info": {
+		"_postman_id": "1e5e986a-652e-44cb-9c85-4e94a8d1a1ee",
+		"name": "AlertHub",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24350223"
+	},
+	"item": [
+		{
+			"name": "View Organization Project",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {},
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Project",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Project A\",\r\n  \"description\": \"Test project\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Project ID",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				},
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/1",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View Project ID (Include)",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {},
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3?includes=subscribers,alertRules,webhookSources",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3"
+					],
+					"query": [
+						{
+							"key": "includes",
+							"value": "subscribers,alertRules,webhookSources"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Project",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Project AB\",\r\n  \"description\": \"Test projectB\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/7",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"7"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Subscriber",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				},
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3/subscribers",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3",
+						"subscribers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Subscriber",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Project AB\",\r\n  \"email\": \"Test@hotmail.com\",\r\n  \"external_id\": \"test\",\r\n  \"metadata\": { \r\n      \"test\": \"test\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3/subscribers",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3",
+						"subscribers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Notifications (Filterable)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer 1|6Kss0kJNjX1bhFwZfo5AYhuDk2nQIec5p0ouXGbj",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3/notifications?channel=webhook&status=pending",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3",
+						"notifications"
+					],
+					"query": [
+						{
+							"key": "channel",
+							"value": "webhook"
+						},
+						{
+							"key": "status",
+							"value": "pending"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Alert Rule",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Test\",\r\n  \"source_type\": \"github\",\r\n  \"event_type\": \"Test projectB\",\r\n  \"action\": \"notify\",\r\n  \"priority\": \"low\",\r\n  \"conditions\": {\r\n      \"test\": \"test\"\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3/alert-rules",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3",
+						"alert-rules"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "List Alert Rule",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				},
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3/alert-rules",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3",
+						"alert-rules"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Webhook Source",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {
+					"accept": true
+				}
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Test\",\r\n  \"source_key\": \"test3\",\r\n  \"source_type\": \"github\",\r\n  \"signing_secret\": \"Test projectB\",\r\n  \"event_mappings\": {\r\n      \"Test\": \"test\"\r\n  },\r\n  \"is_active\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/projects/3/webhook-sources",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"projects",
+						"3",
+						"webhook-sources"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "WebHook Queue Github (Project 3)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const secret = pm.environment.get(\"signing_secret\");\r",
+							"\r",
+							"const body = pm.variables.replaceIn(pm.request.body.raw);\r",
+							"\r",
+							"const signature = CryptoJS.HmacSHA256(body, secret)\r",
+							"    .toString(CryptoJS.enc.Hex);\r",
+							"\r",
+							"pm.request.headers.upsert({\r",
+							"    key: \"X-Signature\",\r",
+							"    value: signature\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"warning": "This is a duplicate header and will be overridden by the Authorization header generated by Postman.",
+						"key": "Authorization",
+						"value": "Bearer 1|6Kss0kJNjX1bhFwZfo5AYhuDk2nQIec5p0ouXGbj",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"event_type\": \"push\",\r\n  \"source\": \"github\",\r\n  \"payload\": {\r\n    \"ref\": \"refs/heads/main\",\r\n    \"commits\": [\r\n      {\r\n        \"id\": \"abc12317\",\r\n        \"message\": \"Deploy hotfix for payment processing\",\r\n        \"author\": {\r\n          \"name\": \"Jane Dev\",\r\n          \"email\": \"jane@example.com\"\r\n        },\r\n        \"timestamp\": \"2024-01-15T10:30:00Z\"\r\n      }\r\n    ],\r\n    \"repository\": {\r\n      \"full_name\": \"acme/payment-service\"\r\n    },\r\n    \"sender\": {\r\n      \"login\": \"janedev\",\r\n      \"email\": \"jane@example.com\"\r\n    }\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/webhooks/{{project_uuid}}/{{source_key}}",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"webhooks",
+						"{{project_uuid}}",
+						"{{source_key}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "WebHook Queue Github (Project 4)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const secret = pm.environment.get(\"signing_secret\");\r",
+							"\r",
+							"const body = pm.variables.replaceIn(pm.request.body.raw);\r",
+							"\r",
+							"const signature = CryptoJS.HmacSHA256(body, secret)\r",
+							"    .toString(CryptoJS.enc.Hex);\r",
+							"\r",
+							"pm.request.headers.upsert({\r",
+							"    key: \"X-Signature\",\r",
+							"    value: signature\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"warning": "This is a duplicate header and will be overridden by the Authorization header generated by Postman.",
+						"key": "Authorization",
+						"value": "Bearer 1|6Kss0kJNjX1bhFwZfo5AYhuDk2nQIec5p0ouXGbj",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"event_type\": \"push\",\r\n  \"source\": \"github\",\r\n  \"payload\": {\r\n    \"ref\": \"refs/heads/main\",\r\n    \"commits\": [\r\n      {\r\n        \"id\": \"abc12323\",\r\n        \"message\": \"Deploy hotfix for payment processing\",\r\n        \"author\": {\r\n          \"name\": \"Jane Dev\",\r\n          \"email\": \"jane@example.com\"\r\n        },\r\n        \"timestamp\": \"2024-01-15T10:30:00Z\"\r\n      }\r\n    ],\r\n    \"repository\": {\r\n      \"full_name\": \"acme/payment-service\"\r\n    },\r\n    \"sender\": {\r\n      \"login\": \"janedev\",\r\n      \"email\": \"jane@example.com\"\r\n    }\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/webhooks/{{project_uuid}}/{{source_key}}",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"webhooks",
+						"{{project_uuid}}",
+						"{{source_key}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "WebHook Queue Stripe (Project 3)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const secret = pm.environment.get(\"signing_secret\");\r",
+							"\r",
+							"const body = pm.variables.replaceIn(pm.request.body.raw);\r",
+							"\r",
+							"const signature = CryptoJS.HmacSHA256(body, secret)\r",
+							"    .toString(CryptoJS.enc.Hex);\r",
+							"\r",
+							"pm.request.headers.upsert({\r",
+							"    key: \"X-Signature\",\r",
+							"    value: signature\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"warning": "This is a duplicate header and will be overridden by the Authorization header generated by Postman.",
+						"key": "Authorization",
+						"value": "Bearer 1|6Kss0kJNjX1bhFwZfo5AYhuDk2nQIec5p0ouXGbj",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"event_type\": \"payment_intent.payment_failed\",\r\n  \"source\": \"stripe\",\r\n  \"payload\": {\r\n    \"id\": \"pi_3abc136\",\r\n    \"amount\": 5000,\r\n    \"currency\": \"usd\",\r\n    \"customer\": {\r\n      \"id\": \"cus_xyz\",\r\n      \"email\": \"customer@example.com\"\r\n    },\r\n    \"last_payment_error\": {\r\n      \"code\": \"card_declined\",\r\n      \"message\": \"Your card was declined.\"\r\n    },\r\n    \"metadata\": {\r\n      \"order_id\": \"ORD-12345\"\r\n    }\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/webhooks/{{project_uuid}}/{{source_key}}",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"webhooks",
+						"{{project_uuid}}",
+						"{{source_key}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "WebHook Queue Generic Monitoring (Project 3)",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const secret = pm.environment.get(\"signing_secret\");\r",
+							"\r",
+							"const body = pm.variables.replaceIn(pm.request.body.raw);\r",
+							"\r",
+							"const signature = CryptoJS.HmacSHA256(body, secret)\r",
+							"    .toString(CryptoJS.enc.Hex);\r",
+							"\r",
+							"pm.request.headers.upsert({\r",
+							"    key: \"X-Signature\",\r",
+							"    value: signature\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{API_TOKEN}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"warning": "This is a duplicate header and will be overridden by the Authorization header generated by Postman.",
+						"key": "Authorization",
+						"value": "Bearer 1|6Kss0kJNjX1bhFwZfo5AYhuDk2nQIec5p0ouXGbj",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"event_type\": \"alert.triggered\",\r\n  \"source\": \"monitoring\",\r\n  \"payload\": {\r\n    \"alert_id\": \"mon-799\",\r\n    \"severity\": \"critical\",\r\n    \"service\": \"api-gateway\",\r\n    \"message\": \"Response time exceeded 5s threshold\",\r\n    \"metric_value\": 7.2,\r\n    \"threshold\": 5.0,\r\n    \"triggered_at\": \"2024-01-15T10:30:00Z\",\r\n    \"contact\": {\r\n      \"email\": \"ops-team@example.com\",\r\n      \"external_id\": \"ops-team\"\r\n    }\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/webhooks/{{project_uuid}}/{{source_key}}",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"webhooks",
+						"{{project_uuid}}",
+						"{{source_key}}"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
